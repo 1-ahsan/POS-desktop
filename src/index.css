@@ -1,0 +1,795 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-[#0a0a0b] text-gray-900 dark:text-[#fafafa];
+  }
+
+  /* ============================================
+     LIGHT MODE - SOFT & PROFESSIONAL THEME
+     ============================================ */
+  
+  /* Main background - Soft warm gray, not pure white */
+  body:not(.dark) {
+    background-color: #f7f7f8 !important;
+  }
+
+  /* Card/Container backgrounds - Slightly off-white */
+  .bg-white:not(.dark *) {
+    background-color: #fefefe !important;
+  }
+
+  .bg-gray-50:not(.dark *) {
+    background-color: #f7f7f8 !important;
+  }
+
+  .bg-gray-100:not(.dark *) {
+    background-color: #f0f0f1 !important;
+  }
+
+  .bg-gray-200:not(.dark *) {
+    background-color: #e8e8ea !important;
+  }
+
+  /* Borders - Soft, not harsh */
+  .border-gray-200:not(.dark *) {
+    border-color: #e8e8ea !important;
+  }
+
+  .border-gray-300:not(.dark *) {
+    border-color: #d4d4d6 !important;
+  }
+
+  .border-gray-400:not(.dark *) {
+    border-color: #c0c0c2 !important;
+  }
+
+  /* Text colors - Easy on eyes */
+  .text-gray-900:not(.dark *) {
+    color: #2c2c2e !important;
+  }
+
+  .text-gray-800:not(.dark *) {
+    color: #3a3a3c !important;
+  }
+
+  .text-gray-700:not(.dark *) {
+    color: #48484a !important;
+  }
+
+  .text-gray-600:not(.dark *) {
+    color: #636366 !important;
+  }
+
+  .text-gray-500:not(.dark *) {
+    color: #8e8e93 !important;
+  }
+
+  .text-gray-400:not(.dark *) {
+    color: #aeaeb2 !important;
+  }
+
+  /* Hover states */
+  .hover\:bg-gray-50:hover:not(.dark *) {
+    background-color: #f0f0f1 !important;
+  }
+
+  .hover\:bg-gray-100:hover:not(.dark *) {
+    background-color: #e8e8ea !important;
+  }
+
+  .hover\:bg-gray-200:hover:not(.dark *) {
+    background-color: #d4d4d6 !important;
+  }
+
+  /* Divide colors */
+  .divide-gray-200:not(.dark *) > :not([hidden]) ~ :not([hidden]) {
+    border-color: #e8e8ea !important;
+  }
+
+  .divide-gray-300:not(.dark *) > :not([hidden]) ~ :not([hidden]) {
+    border-color: #d4d4d6 !important;
+  }
+
+  /* Dark mode - Ensure borders are dark */
+  .dark .border-t,
+  .dark .border-b,
+  .dark .border-l,
+  .dark .border-r,
+  .dark .border {
+    border-color: #27272a !important;
+  }
+
+  .dark hr {
+    border-color: #27272a !important;
+  }
+
+  /* Light mode - Make headings lighter, not pure black */
+  :not(.dark) h1,
+  :not(.dark) h2,
+  :not(.dark) h3,
+  :not(.dark) h4,
+  :not(.dark) h5,
+  :not(.dark) h6 {
+    color: #3a3a3c !important;
+  }
+
+  /* Light mode - Override any pure black text */
+  :not(.dark) {
+    --tw-text-opacity: 1;
+  }
+
+  :not(.dark) .text-black {
+    color: #3a3a3c !important;
+  }
+
+  /* Light mode - Form labels should be lighter */
+  :not(.dark) label {
+    color: #636366 !important;
+  }
+
+  /* Light mode - Placeholder text */
+  :not(.dark) ::placeholder {
+    color: #aeaeb2 !important;
+  }
+  
+  /* Override all dark mode grays to Linear.app style */
+  .dark .bg-gray-800 { background-color: #111113 !important; }
+  .dark .bg-gray-700 { background-color: #1f1f23 !important; }
+  .dark .bg-gray-900 { background-color: #0a0a0b !important; }
+  .dark .bg-gray-800\/60 { background-color: rgba(17, 17, 19, 0.6) !important; }
+  .dark .bg-gray-800\/50 { background-color: rgba(17, 17, 19, 0.5) !important; }
+  .dark .bg-gray-700\/50 { background-color: rgba(31, 31, 35, 0.5) !important; }
+  .dark .bg-gray-700\/30 { background-color: rgba(31, 31, 35, 0.3) !important; }
+  
+  .dark .border-gray-700 { border-color: #27272a !important; }
+  .dark .border-gray-600 { border-color: #27272a !important; }
+  .dark .border-gray-700\/50 { border-color: rgba(39, 39, 42, 0.5) !important; }
+  .dark .divide-gray-700 > :not([hidden]) ~ :not([hidden]) { border-color: #27272a !important; }
+  
+  .dark .text-gray-100 { color: #fafafa !important; }
+  .dark .text-gray-200 { color: #e4e4e7 !important; }
+  .dark .text-gray-300 { color: #a1a1aa !important; }
+  .dark .text-gray-400 { color: #71717a !important; }
+  .dark .text-gray-500 { color: #71717a !important; }
+  .dark .text-white { color: #fafafa !important; }
+  
+  .dark .hover\:bg-gray-700:hover { background-color: #1f1f23 !important; }
+  .dark .hover\:bg-gray-800:hover { background-color: #18181b !important; }
+  .dark .hover\:bg-gray-600:hover { background-color: #27272a !important; }
+
+  /* ✅ FIX: Remove ALL dark text colors in dark mode */
+  .dark .text-gray-900 { color: #fafafa !important; }
+  .dark .text-gray-800 { color: #e4e4e7 !important; }
+  .dark .text-gray-700 { color: #d4d4d8 !important; }
+  .dark .text-gray-600 { color: #a1a1aa !important; }
+  .dark .text-gray-500 { color: #71717a !important; }
+  .dark .text-gray-400 { color: #71717a !important; }
+  .dark .text-gray-300 { color: #a1a1aa !important; }
+  .dark .text-gray-200 { color: #e4e4e7 !important; }
+  .dark .text-gray-100 { color: #fafafa !important; }
+  
+  /* Remove colorful text in dark mode - use light colors */
+  .dark .text-green-600, .dark .text-green-500, .dark .text-green-400 { color: #86efac !important; }
+  .dark .text-emerald-600, .dark .text-emerald-500, .dark .text-emerald-400 { color: #86efac !important; }
+  .dark .text-blue-600, .dark .text-blue-500, .dark .text-blue-400 { color: #93c5fd !important; }
+  .dark .text-indigo-600, .dark .text-indigo-500, .dark .text-indigo-400 { color: #a5b4fc !important; }
+  .dark .text-purple-600, .dark .text-purple-500, .dark .text-purple-400 { color: #c4b5fd !important; }
+  .dark .text-primary-600, .dark .text-primary-500, .dark .text-primary-400 { color: #93c5fd !important; }
+  .dark .text-amber-600, .dark .text-amber-500, .dark .text-amber-400 { color: #fcd34d !important; }
+  .dark .text-orange-600, .dark .text-orange-500, .dark .text-orange-400 { color: #fdba74 !important; }
+  
+  /* Keep red for errors/danger - make it lighter */
+  .dark .text-red-600, .dark .text-red-500, .dark .text-red-400 { color: #fca5a5 !important; }
+  
+  /* ✅ FIX: Black text to white in dark mode */
+  .dark .text-black { color: #fafafa !important; }
+  
+  /* ✅ FIX: Ensure all headings are light in dark mode */
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 { color: #fafafa !important; }
+  
+  /* ✅ FIX: Ensure all paragraphs and spans are light */
+  .dark p, .dark span, .dark div { color: #e4e4e7 !important; }
+  
+  /* ✅ FIX: Labels should be light */
+  .dark label { color: #a1a1aa !important; }
+}
+
+@layer components {
+  /* Linear.app inspired button styles */
+  .btn {
+    @apply inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 
+           disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-[0.98];
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 text-white 
+           hover:bg-primary-500 
+           focus:ring-primary-500/50 focus:ring-offset-0
+           dark:bg-primary-600 dark:hover:bg-primary-500
+           shadow-sm hover:shadow-md;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-700 
+           hover:bg-gray-200 
+           focus:ring-gray-400/50 focus:ring-offset-0
+           dark:bg-[#1f1f23] dark:text-[#fafafa] dark:hover:bg-[#27272a]
+           dark:border dark:border-[#27272a]
+           shadow-sm;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent text-gray-600 
+           hover:bg-gray-100 
+           focus:ring-gray-400/50 focus:ring-offset-0
+           dark:text-[#a1a1aa] dark:hover:bg-[#1f1f23] dark:hover:text-[#fafafa];
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white 
+           hover:bg-red-500 
+           focus:ring-red-500/50 focus:ring-offset-0
+           shadow-sm hover:shadow-md;
+  }
+  
+  .btn-success {
+    @apply bg-emerald-600 text-white 
+           hover:bg-emerald-500 
+           focus:ring-emerald-500/50 focus:ring-offset-0
+           shadow-sm hover:shadow-md;
+  }
+  
+  .btn-outline {
+    @apply bg-transparent border border-gray-300 text-gray-700 
+           hover:bg-gray-50 hover:border-gray-400
+           focus:ring-gray-400/50 focus:ring-offset-0
+           dark:border-[#27272a] dark:text-[#a1a1aa] 
+           dark:hover:bg-[#1f1f23] dark:hover:text-[#fafafa] dark:hover:border-[#3f3f46];
+  }
+
+  /* ✅ FIX: Card styles with proper text color */
+  .card {
+    @apply bg-white dark:bg-[#111113] 
+           border border-gray-200 dark:border-[#27272a] 
+           rounded-xl shadow-sm;
+  }
+  
+  /* ✅ FIX: Ensure card content is visible in dark mode */
+  .dark .card * {
+    color: #e4e4e7 !important;
+  }
+  
+  .dark .card h1, .dark .card h2, .dark .card h3, .dark .card h4, .dark .card h5, .dark .card h6 {
+    color: #fafafa !important;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-3 py-2 
+           bg-white dark:bg-[#111113] 
+           border border-gray-300 dark:border-[#27272a] 
+           rounded-lg text-gray-900 dark:text-[#fafafa]
+           placeholder-gray-400 dark:placeholder-[#71717a]
+           focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 
+           dark:focus:ring-primary-500/30 dark:focus:border-primary-500
+           transition-all duration-200;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================
+   MODERN FORM STYLING - LINEAR.APP INSPIRED
+   ============================================ */
+
+/* Remove ALL white/light borders in dark mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #18181b !important;
+  border: 1px solid #27272a !important;
+  color: #fafafa !important;
+  border-radius: 8px !important;
+}
+
+/* Override ALL gray border classes */
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-gray-400,
+.dark .border-gray-500,
+.dark .border-gray-600,
+.dark .border-gray-700,
+.dark .border-gray-800 {
+  border-color: #1f1f23 !important;
+}
+
+/* Override ALL divide classes */
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-300 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-400 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-500 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-600 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-700 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1f1f23 !important;
+}
+
+/* Override background colors for cards/containers only - NOT main bg */
+.dark .bg-gray-100 {
+  background-color: #18181b !important;
+}
+
+.dark input:hover,
+.dark select:hover,
+.dark textarea:hover {
+  border-color: #3f3f46 !important;
+  background-color: #1f1f23 !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #52525b !important;
+  background-color: #1f1f23 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Placeholder styling */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #52525b !important;
+}
+
+/* Select dropdown options - Modern styling */
+.dark select {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  color-scheme: dark !important;
+}
+
+.dark select option {
+  background-color: #111113 !important;
+  color: #e4e4e7 !important;
+  padding: 12px 16px !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+/* Remove blue highlight completely */
+.dark select option:hover {
+  background-color: #1f1f23 !important;
+  background: #1f1f23 !important;
+  color: #fafafa !important;
+}
+
+.dark select option:checked {
+  background-color: #27272a !important;
+  background: #27272a !important;
+  color: #fafafa !important;
+}
+
+.dark select option:focus {
+  background-color: #1f1f23 !important;
+  background: #1f1f23 !important;
+  color: #fafafa !important;
+}
+
+/* Force remove blue on all states */
+.dark select:focus option:checked {
+  background-color: #27272a !important;
+  background: #27272a !important;
+  color: #fafafa !important;
+}
+
+.dark select option[selected] {
+  background-color: #27272a !important;
+  background: #27272a !important;
+  color: #fafafa !important;
+}
+
+/* Windows/Chrome specific */
+.dark select option::selection {
+  background-color: #27272a !important;
+  background: #27272a !important;
+  color: #fafafa !important;
+}
+
+/* Remove all horizontal dividers/borders */
+.dark hr,
+.dark .border-t,
+.dark .border-b,
+.dark [class*="border-gray-200"],
+.dark [class*="border-gray-300"],
+.dark [class*="divide-gray-200"] > * {
+  border-color: #1f1f23 !important;
+}
+
+/* ✅ FIX: Table borders and text */
+.dark table,
+.dark th,
+.dark td {
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+.dark thead {
+  background-color: #18181b !important;
+  color: #fafafa !important;
+}
+
+.dark thead th {
+  color: #fafafa !important;
+}
+
+.dark tbody tr {
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+.dark tbody td {
+  color: #e4e4e7 !important;
+}
+
+/* ✅ FIX: Table hover state */
+.dark tbody tr:hover {
+  background-color: #27272a !important;
+}
+
+/* Card and container borders */
+.dark .rounded-lg,
+.dark .rounded-xl,
+.dark .rounded-2xl {
+  border-color: #1f1f23 !important;
+}
+
+/* Remove white borders from all elements */
+.dark [class*="border-white"],
+.dark [class*="border-gray-100"],
+.dark [class*="border-gray-200"],
+.dark [class*="border-gray-300"] {
+  border-color: #27272a !important;
+}
+
+/* ✅ FIX: Form labels - lighter in dark mode */
+.dark label {
+  color: #a1a1aa !important;
+}
+
+/* ✅ FIX: All text elements in dark mode */
+.dark .text-sm { color: #d4d4d8 !important; }
+.dark .text-xs { color: #a1a1aa !important; }
+.dark .text-base { color: #e4e4e7 !important; }
+.dark .text-lg { color: #fafafa !important; }
+.dark .text-xl { color: #fafafa !important; }
+.dark .text-2xl { color: #fafafa !important; }
+.dark .text-3xl { color: #fafafa !important; }
+
+/* ✅ FIX: Ensure buttons have proper text color */
+.dark button { color: inherit !important; }
+.dark .btn { color: inherit !important; }
+
+/* ✅ FIX: Links should be visible */
+.dark a { color: #93c5fd !important; }
+.dark a:hover { color: #bfdbfe !important; }
+
+/* ✅ FIX: Override any remaining dark text */
+.dark [class*="text-gray-"] {
+  color: #e4e4e7 !important;
+}
+
+/* ✅ FIX: Specific overrides for common dark text patterns */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600 {
+  color: #e4e4e7 !important;
+}
+
+/* ✅ FIX: Muted text should still be visible */
+.dark .text-muted,
+.dark .text-secondary {
+  color: #a1a1aa !important;
+}
+
+/* ✅ FIX: Ensure all interactive elements are visible */
+.dark button,
+.dark input,
+.dark select,
+.dark textarea {
+  color: #fafafa !important;
+}
+
+/* ✅ FIX: Placeholder text */
+.dark ::placeholder {
+  color: #71717a !important;
+}
+
+/* ✅ FIX: Disabled elements */
+.dark :disabled {
+  color: #52525b !important;
+}
+
+/* ✅ FIX: Badge and tag text */
+.dark .badge,
+.dark .tag,
+.dark .chip {
+  color: #fafafa !important;
+}
+
+/* ✅ FIX: Status indicators */
+.dark .status,
+.dark .indicator {
+  color: #fafafa !important;
+}
+
+/* Autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #18181b inset !important;
+  -webkit-text-fill-color: #fafafa !important;
+  border-color: #27272a !important;
+  caret-color: #fafafa !important;
+}
+
+/* Focus ring removal */
+.dark *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Checkbox and radio styling */
+.dark input[type="checkbox"],
+.dark input[type="radio"] {
+  background-color: #18181b !important;
+  border-color: #3f3f46 !important;
+}
+
+.dark input[type="checkbox"]:checked,
+.dark input[type="radio"]:checked {
+  background-color: #52525b !important;
+  border-color: #52525b !important;
+}
+
+/* Date input styling */
+.dark input[type="date"],
+.dark input[type="datetime-local"],
+.dark input[type="time"] {
+  color-scheme: dark;
+}
+
+/* Scrollbar styling */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* ============================================
+   LIGHT MODE FORM STYLING - SOFT & CLEAN
+   ============================================ */
+
+/* Light mode inputs */
+:root:not(.dark) input,
+:root:not(.dark) select,
+:root:not(.dark) textarea,
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #fefefe !important;
+  border: 1px solid #e8e8ea !important;
+  color: #2c2c2e !important;
+  border-radius: 8px !important;
+}
+
+:root:not(.dark) input:hover,
+:root:not(.dark) select:hover,
+:root:not(.dark) textarea:hover,
+html:not(.dark) input:hover,
+html:not(.dark) select:hover,
+html:not(.dark) textarea:hover {
+  border-color: #d4d4d6 !important;
+  background-color: #fefefe !important;
+}
+
+:root:not(.dark) input:focus,
+:root:not(.dark) select:focus,
+:root:not(.dark) textarea:focus,
+html:not(.dark) input:focus,
+html:not(.dark) select:focus,
+html:not(.dark) textarea:focus {
+  border-color: #c0c0c2 !important;
+  background-color: #ffffff !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(142, 142, 147, 0.1) !important;
+}
+
+/* Placeholder - Soft gray */
+:root:not(.dark) input::placeholder,
+:root:not(.dark) textarea::placeholder,
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #aeaeb2 !important;
+}
+
+/* Form labels - Light mode */
+:root:not(.dark) label,
+html:not(.dark) label {
+  color: #636366 !important;
+}
+
+/* Table styling - Light mode */
+:root:not(.dark) table,
+:root:not(.dark) th,
+:root:not(.dark) td,
+html:not(.dark) table,
+html:not(.dark) th,
+html:not(.dark) td {
+  border-color: #e8e8ea !important;
+}
+
+:root:not(.dark) thead,
+html:not(.dark) thead {
+  background-color: #f7f7f8 !important;
+}
+
+:root:not(.dark) tbody,
+html:not(.dark) tbody {
+  background-color: #fefefe !important;
+}
+
+/* Scrollbar - Light mode */
+:root:not(.dark) ::-webkit-scrollbar,
+html:not(.dark) ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+:root:not(.dark) ::-webkit-scrollbar-track,
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #f7f7f8;
+}
+
+:root:not(.dark) ::-webkit-scrollbar-thumb,
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #d4d4d6;
+  border-radius: 4px;
+}
+
+:root:not(.dark) ::-webkit-scrollbar-thumb:hover,
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: #c0c0c2;
+}
+
+/* ============================================
+   LOW STOCK NOTIFICATION ANIMATIONS
+   ============================================ */
+
+/* Slide in from right animation */
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Bell ring animation - sweet and gentle */
+@keyframes bell-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-12deg);
+  }
+  30% {
+    transform: rotate(10deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(2deg);
+  }
+  80% {
+    transform: rotate(-1deg);
+  }
+  90% {
+    transform: rotate(0.5deg);
+  }
+}
+
+.animate-bell-ring {
+  animation: bell-ring 1s ease-in-out;
+  animation-iteration-count: 2;
+  transform-origin: top center;
+}
+
+/* Spinner animation for loading states */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,91 @@
+.apexvim-popup-card-fixed {
+  position: fixed;
+  left: 1vw;
+  bottom: 2vw;
+  z-index: 99999;
+  background: rgba(30, 32, 40, 0.85);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-radius: 0.5rem;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  min-width: 225px;  
+  max-width: 95vw;
+  width: 225px;
+  padding: 0.4rem;  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.35s cubic-bezier(.21,1.02,.73,1.01), box-shadow 0.35s;
+}
+
+.apexvim-popup-close {
+  position: absolute;
+  top: -4px;
+  right: 3px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 1rem;
+  color: #b3b3b3;
+  cursor: pointer;
+}
+.apexvim-popup-close:hover {
+  color: #fff;
+}
+.apexvim-logo-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin: 0 auto;
+  background: transparent;
+}
+.apexvim-popup-content {
+  width: 100%;
+  text-align: center;
+}
+.apexvim-popup-title {
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  margin-bottom: -3px;
+  padding-top: 8px;
+}
+.apexvim-popup-website {
+  font-size: 0.7rem;  
+  color: #00e6d0;
+  font-weight: 600;   
+  word-break: break-all;
+  text-align: center;
+}
+.apexvim-popup-phone {
+  font-size: 0.7rem;
+  color: #b3b3b3;
+  margin-bottom: 0.2rem;
+  text-align: center;
+}
+.apexvim-popup-note {
+  font-size: 0.7rem;
+  color: #e0e0e0;
+  margin-bottom: 0.2rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .apexvim-popup-card-fixed {
+    min-width: 90vw;
+    width: 98vw;
+    padding: 0.4rem;
+    border-radius: 1.1rem;
+  }
+
+  .apexvim-popup-title {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  .apexvim-popup-website, .apexvim-popup-phone, .apexvim-popup-note {
+    font-size: 0.93rem;
+  }
+}
